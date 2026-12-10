@@ -1,0 +1,17 @@
+{
+  "name": "Nakshatra Masale - Sales & Inventory",
+  "short_name": "Nakshatra",
+  "description": "Chaudhari Bandhu Nakshatra Masale - Encrypted Sales, Inventory & Monthly Reports",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FDF6E7",
+  "theme_color": "#5C0A0E",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

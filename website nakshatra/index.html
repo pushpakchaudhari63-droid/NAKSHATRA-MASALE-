@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#5C0A0E">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Chaudhari Bandhu – Nakshatra Masale | Sales & Inventory</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="apple-touch-icon" href="assets/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Private Owner Login Screen (Shown at startup) -->
+  <main id="owner-lock-view" class="login-shell">
+    <section class="login-card">
+      <div class="login-banner">
+        <div class="veg-mark" title="100% Pure Veg"><span></span></div>
+        <p class="tagline-ribbon">शुद्धता हिच आमची परंपरा</p>
+        <div class="crest-badge">
+          <span class="crest-sub">चौधरी बंधू</span>
+          <h1 class="crest-title">नक्षत्रा</h1>
+          <span class="crest-foot">मसाले • तयार ओला मसाला</span>
+        </div>
+        <p class="crest-en">Chaudhari Bandhu – Nakshatra Masale</p>
+      </div>
+      <form id="owner-unlock-form" class="login-form">
+        <div class="login-title-row">
+          <h2>Private Owner Login</h2>
+          <span class="private-pill">🔒 Private</span>
+        </div>
+        <p class="login-hint">Personal business portal. Enter your username and password to continue.</p>
+        <div class="field-group">
+          <label for="owner-unlock-username">Username</label>
+          <input id="owner-unlock-username" type="text" required autocomplete="username" placeholder="Enter username">
+        </div>
+        <div class="field-group">
+          <label for="owner-unlock-password">Password</label>
+          <div class="password-input-wrap">
+            <input id="owner-unlock-password" type="password" required autocomplete="current-password" placeholder="Enter password">
+            <button type="button" id="toggle-password-btn" class="btn-icon-ghost password-toggle-btn" aria-label="Show password" title="Show / Hide Password">👁</button>
+          </div>
+        </div>
+        <p id="owner-unlock-error" class="form-error hidden"></p>
+        <button type="submit" class="btn btn-primary btn-block">🔒 Unlock Website</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- MAIN APPLICATION SHELL -->
+  <div id="app-shell" class="app-layout hidden">
+    <!-- Mobile Drawer Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden no-print"></div>
+
+    <!-- Sidebar Navigation (11 Sections) -->
+    <aside id="sidebar" class="sidebar no-print" aria-label="Main Menu">
+      <div class="sidebar-brand">
+        <div class="mini-crest">
+          <span class="mini-crest-top">चौधरी बंधू</span>
+          <span class="mini-crest-main">नक्षत्रा</span>
+        </div>
+        <div class="sidebar-brand-text">
+          <strong>Nakshatra Masale</strong>
+          <span>100g Ready to Cook Gravy</span>
+        </div>
+        <button type="button" id="close-sidebar-btn" class="btn-icon-ghost mobile-only-btn" aria-label="Close menu">✕</button>
+      </div>
+
+      <div class="sidebar-tagline">✦ शुद्धता हिच आमची परंपरा ✦</div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-link active" data-section="dashboard">📊 <span data-i18n="navDashboard">Dashboard</span></button>
+        <button type="button" class="nav-link" data-section="add-sale">➕ <span data-i18n="navAddSale">Add New Sale</span></button>
+        <button type="button" class="nav-link" data-section="sales-history">🧾 <span data-i18n="navSalesHistory">Sales History</span></button>
+        <button type="button" class="nav-link" data-section="customers">👥 <span data-i18n="navCustomers">Customers</span></button>
+        <button type="button" class="nav-link" data-section="inventory">📦 <span data-i18n="navInventory">Inventory</span></button>
+        <button type="button" class="nav-link" data-section="add-production">🏭 <span data-i18n="navAddProduction">Add Production</span></button>
+        <button type="button" class="nav-link" data-section="production-history">📋 <span data-i18n="navProdHistory">Production History</span></button>
+        <button type="button" class="nav-link" data-section="monthly-reports">📅 <span data-i18n="navMonthlyReports">Monthly Reports</span></button>
+        <button type="button" class="nav-link" data-section="customer-reports">📑 <span data-i18n="navCustomerReports">Customer Reports</span></button>
+        <button type="button" class="nav-link" data-section="exports">📥 <span data-i18n="navExports">PDF / Excel Export</span></button>
+        <button type="button" class="nav-link" data-section="settings">⚙ <span data-i18n="navSettings">Settings</span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="stock-chip-side">
+          <span data-i18n="sideStockLabel">Available Stock</span>
+          <strong id="sidebar-stock-badge">0 KG (0 Pkts)</strong>
+        </div>
+        <div class="datastore-chip-side">
+          <span>🔒 Private Data Store</span>
+          <strong id="sidebar-datastore-badge">0 Records Saved</strong>
+          <small id="sidebar-datastore-time">Encrypted locally</small>
+          <small id="sidebar-sync-status" class="sync-status-pill">Folder not linked yet</small>
+          <button type="button" id="sidebar-sync-btn" class="btn btn-outline btn-tiny sync-side-btn">📁 Link / Sync data/</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrap">
+      <header class="topbar no-print">
+        <div class="topbar-left">
+          <button type="button" id="open-sidebar-btn" class="btn-icon-ghost mobile-only-btn" aria-label="Open menu">☰</button>
+          <div>
+            <h1 id="page-title">Dashboard</h1>
+            <p class="topbar-sub">Chaudhari Bandhu – Nakshatra Masale • Ready to Cook Gravy (100g Packet)</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" id="topbar-folder-btn" class="btn btn-outline btn-sm" title="Link or sync project data folder">📁 data/ Folder</button>
+          <button type="button" id="lang-toggle-btn" class="btn btn-outline btn-sm">EN / मराठी</button>
+          <button type="button" class="btn btn-primary btn-sm" data-goto="add-sale">+ Sale</button>
+          <button type="button" class="btn btn-gold btn-sm hide-xs" data-goto="add-production">+ Production</button>
+          <button type="button" id="lock-now-btn" class="btn btn-outline btn-sm">🔒 Lock</button>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <!-- Print Letterhead -->
+        <div class="print-letterhead">
+          <h2>चौधरी बंधू – नक्षत्रा मसाले (Chaudhari Bandhu – Nakshatra Masale)</h2>
+          <p>Ready to Cook Gravy (तयार ओला मसाला) — 100g Per Packet | शुद्धता हिच आमची परंपरा</p>
+          <p>36, Old Samrat Colony, Jalgaon 425001 | Ph: 9923232330 | ganaappa9390@gmail.com</p>
+        </div>
+
+        <!-- 1. DASHBOARD -->
+        <section id="sec-dashboard" class="view-section active">
+          <div class="kpi-grid-dash">
+            <article class="kpi-card kpi-highlight">
+              <span class="kpi-label" data-i18n="kpiAvailKg">Total Available Stock (KG)</span>
+              <div class="kpi-value" id="d-avail-kg">0 KG</div>
+              <span class="kpi-sub"><strong id="d-avail-pkts">0</strong> Packets (100g each)</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label" data-i18n="kpiTodayProd">Today's Production</span>
+              <div class="kpi-value" id="d-today-prod-kg">0 KG</div>
+              <span class="kpi-sub"><strong id="d-today-prod-pkts">0</strong> Packets</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label" data-i18n="kpiTodaySales">Today's Sales</span>
+              <div class="kpi-value" id="d-today-sales-amt">₹0</div>
+              <span class="kpi-sub"><strong id="d-today-sales-pkts">0</strong> Pkts (<span id="d-today-sales-kg">0 KG</span>)</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label" data-i18n="kpiPaidTotal">Total Paid Amount</span>
+              <div class="kpi-value text-green" id="d-total-paid">₹0</div>
+              <span class="kpi-sub" data-i18n="kpiReceivedSub">Received from customers</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label" data-i18n="kpiUnpaidTotal">Total Unpaid Amount</span>
+              <div class="kpi-value text-red" id="d-total-unpaid">₹0</div>
+              <span class="kpi-sub" data-i18n="kpiOutstandingSub">Outstanding balance</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label" data-i18n="kpiTotalCustomers">Total Customers</span>
+              <div class="kpi-value" id="d-total-customers">0</div>
+              <span class="kpi-sub" data-i18n="kpiActiveCustomers">Registered buyers</span>
+            </article>
+          </div>
+
+          <div class="panel-card monthly-banner">
+            <div class="panel-header">
+              <h2>Monthly Sales Summary (<span id="d-month-label">--</span>)</h2>
+              <button type="button" class="btn btn-outline btn-sm" data-goto="monthly-reports">View Full Report →</button>
+            </div>
+            <div class="mini-stat-row">
+              <div><span>Packets Sold</span><strong id="d-m-pkts">0</strong></div>
+              <div><span>Quantity (KG)</span><strong id="d-m-kg">0 KG</strong></div>
+              <div><span>Total Sales</span><strong id="d-m-amt">₹0</strong></div>
+              <div><span>Received</span><strong class="text-green" id="d-m-rec">₹0</strong></div>
+              <div><span>Balance Due</span><strong class="text-red" id="d-m-unpaid">₹0</strong></div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <section class="panel-card">
+              <div class="panel-header">
+                <h2>7-Day Production vs Sales (100g Packets)</h2>
+                <div class="chart-legend">
+                  <span><i class="dot dot-gold"></i> Production</span>
+                  <span><i class="dot dot-red"></i> Sales</span>
+                </div>
+              </div>
+              <div id="dash-bar-chart" class="chart-box"></div>
+            </section>
+
+            <section class="panel-card">
+              <div class="panel-header">
+                <h2>Payment Collection & Mode Split</h2>
+              </div>
+              <div id="dash-mix-chart" class="mix-box"></div>
+            </section>
+          </div>
+        </section>
+
+        <!-- 2. ADD NEW SALE -->
+        <section id="sec-add-sale" class="view-section hidden">
+          <section class="panel-card form-container">
+            <div class="panel-header">
+              <h2 id="sale-form-heading">Add New Sale (100g Ready to Cook Gravy)</h2>
+              <div class="stock-pill-inline">Available: <strong id="sale-form-avail">0 Pkts (0 KG)</strong></div>
+            </div>
+
+            <form id="sale-form" class="grid-form">
+              <input type="hidden" id="sale-edit-id" value="">
+
+              <div class="field-group">
+                <label for="sale-customer">1. Customer Name *</label>
+                <input id="sale-customer" type="text" list="customer-datalist" required maxlength="120" placeholder="e.g. ABC Stores">
+                <datalist id="customer-datalist"></datalist>
+              </div>
+
+              <div class="field-group">
+                <label for="sale-mobile">2. Customer Mobile Number (Optional)</label>
+                <input id="sale-mobile" type="tel" maxlength="20" placeholder="98XXXXXXXX">
+              </div>
+
+              <div class="field-group">
+                <label for="sale-date">3. Sale Date *</label>
+                <input id="sale-date" type="date" required>
+              </div>
+
+              <div class="field-group">
+                <label for="sale-packets">4. Number of 100g Packets Sold *</label>
+                <input id="sale-packets" type="number" step="1" min="1" required placeholder="e.g. 50">
+              </div>
+
+              <div class="field-group">
+                <label for="sale-kg">5. Total Quantity Sold (KG) — Auto</label>
+                <input id="sale-kg" type="text" readonly class="readonly-input" value="0 KG">
+              </div>
+
+              <div class="field-group">
+                <label for="sale-rate">6. Selling Price Per Packet (₹) *</label>
+                <input id="sale-rate" type="number" step="0.01" min="0" required value="50">
+              </div>
+
+              <div class="field-group">
+                <label for="sale-total">7. Total Amount (₹) — Auto</label>
+                <input id="sale-total" type="number" step="0.01" min="0" required value="0">
+              </div>
+
+              <div class="field-group">
+                <label>8. Payment Method *</label>
+                <div class="segmented">
+                  <input type="radio" name="payment_method" id="pm-cash" value="cash" checked>
+                  <label for="pm-cash">Cash</label>
+                  <input type="radio" name="payment_method" id="pm-online" value="online">
+                  <label for="pm-online">Online</label>
+                </div>
+              </div>
+
+              <div class="field-group span-2">
+                <label>9. Payment Status *</label>
+                <div class="segmented segmented-3">
+                  <input type="radio" name="payment_status" id="ps-paid" value="paid" checked>
+                  <label for="ps-paid">Paid</label>
+                  <input type="radio" name="payment_status" id="ps-partial" value="partial">
+                  <label for="ps-partial">Partially Paid</label>
+                  <input type="radio" name="payment_status" id="ps-unpaid" value="unpaid">
+                  <label for="ps-unpaid">Unpaid</label>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="sale-received">10. Amount Received (₹) *</label>
+                <input id="sale-received" type="number" step="0.01" min="0" required value="0">
+              </div>
+
+              <div class="field-group">
+                <label for="sale-balance">11. Remaining Balance (₹) — Auto</label>
+                <input id="sale-balance" type="text" readonly class="readonly-input text-red" value="₹0">
+              </div>
+
+              <div class="field-group span-2">
+                <label for="sale-notes">12. Notes (Optional)</label>
+                <input id="sale-notes" type="text" maxlength="300" placeholder="Party order / shop delivery note">
+              </div>
+
+              <div class="form-actions span-2">
+                <button type="submit" id="sale-submit-btn" class="btn btn-primary">Save Sale Record</button>
+                <button type="button" id="sale-cancel-edit" class="btn btn-outline hidden">Cancel Edit</button>
+              </div>
+            </form>
+          </section>
+        </section>
+
+        <!-- 3. SALES HISTORY -->
+        <section id="sec-sales-history" class="view-section hidden">
+          <section class="panel-card">
+            <div class="panel-header">
+              <h2>Sales History</h2>
+              <button type="button" class="btn btn-primary btn-sm" data-goto="add-sale">+ Add New Sale</button>
+            </div>
+
+            <div class="filters-grid">
+              <div class="filter-item">
+                <label for="sh-search">Search (Name / Mobile / Notes)</label>
+                <input id="sh-search" type="search" placeholder="Search...">
+              </div>
+              <div class="filter-item">
+                <label for="sh-status">Payment Status</label>
+                <select id="sh-status">
+                  <option value="all">All</option>
+                  <option value="paid">Paid</option>
+                  <option value="partial">Partially Paid</option>
+                  <option value="unpaid">Unpaid</option>
+                </select>
+              </div>
+              <div class="filter-item">
+                <label for="sh-method">Payment Method</label>
+                <select id="sh-method">
+                  <option value="all">All</option>
+                  <option value="cash">Cash</option>
+                  <option value="online">Online</option>
+                </select>
+              </div>
+              <div class="filter-item">
+                <label for="sh-sort">Sort By</label>
+                <select id="sh-sort">
+                  <option value="date_desc">Newest Date First</option>
+                  <option value="date_asc">Oldest Date First</option>
+                  <option value="amount_desc">Highest Amount</option>
+                  <option value="balance_desc">Highest Balance Due</option>
+                  <option value="packets_desc">Most Packets</option>
+                  <option value="customer_asc">Customer Name (A-Z)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Customer Name</th>
+                    <th>Mobile</th>
+                    <th class="num">Packets</th>
+                    <th class="num">Qty (KG)</th>
+                    <th class="num">Rate (₹)</th>
+                    <th class="num">Total (₹)</th>
+                    <th>Method</th>
+                    <th class="num">Received (₹)</th>
+                    <th class="num">Balance (₹)</th>
+                    <th>Status</th>
+                    <th class="no-print">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="sales-history-tbody"></tbody>
+              </table>
+            </div>
+            <div id="sales-history-empty" class="empty-state hidden">No sales records found.</div>
+          </section>
+        </section>
+
+        <!-- 4. CUSTOMERS -->
+        <section id="sec-customers" class="view-section hidden">
+          <div class="grid-cust-layout">
+            <section class="panel-card">
+              <div class="panel-header">
+                <h2 id="cust-form-title">Add / Edit Customer</h2>
+              </div>
+              <form id="customer-form" class="stack-form">
+                <input type="hidden" id="cust-edit-id" value="">
+                <div class="field-group">
+                  <label for="cust-name">Customer Name *</label>
+                  <input id="cust-name" type="text" required maxlength="120" placeholder="Store or Person Name">
+                </div>
+                <div class="field-group">
+                  <label for="cust-mobile">Mobile Number</label>
+                  <input id="cust-mobile" type="tel" maxlength="20" placeholder="98XXXXXXXX">
+                </div>
+                <div class="field-group">
+                  <label for="cust-address">Address</label>
+                  <input id="cust-address" type="text" maxlength="240" placeholder="Area, City">
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary">Save Customer</button>
+                  <button type="button" id="cust-cancel-btn" class="btn btn-outline hidden">Cancel</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="panel-card">
+              <div class="panel-header">
+                <h2>Customer Database</h2>
+                <input id="cust-search" type="search" class="inline-search" placeholder="Search by name or mobile...">
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Customer Name</th>
+                      <th>Mobile</th>
+                      <th>Address</th>
+                      <th>First Purchase</th>
+                      <th class="num">Packets</th>
+                      <th class="num">Total (₹)</th>
+                      <th class="num">Paid (₹)</th>
+                      <th class="num">Balance (₹)</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="customers-tbody"></tbody>
+                </table>
+              </div>
+              <div id="customers-empty" class="empty-state hidden">No customers registered yet.</div>
+            </section>
+          </div>
+        </section>
+
+        <!-- 5. INVENTORY -->
+        <section id="sec-inventory" class="view-section hidden">
+          <div class="kpi-grid-dash">
+            <article class="kpi-card">
+              <span class="kpi-label">Total Production</span>
+              <div class="kpi-value" id="inv-prod-kg">0 KG</div>
+              <span class="kpi-sub"><strong id="inv-prod-pkts">0</strong> Packets</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Total Sales</span>
+              <div class="kpi-value" id="inv-sold-kg">0 KG</div>
+              <span class="kpi-sub"><strong id="inv-sold-pkts">0</strong> Packets Sold</span>
+            </article>
+            <article class="kpi-card kpi-highlight">
+              <span class="kpi-label">Current Available Stock</span>
+              <div class="kpi-value" id="inv-avail-kg">0 KG</div>
+              <span class="kpi-sub"><strong id="inv-avail-pkts">0</strong> Packets Ready</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Damaged / Adjusted</span>
+              <div class="kpi-value" id="inv-adj-pkts">0 Pkts</div>
+              <span class="kpi-sub" id="inv-adj-kg">0 KG net</span>
+            </article>
+          </div>
+
+          <div class="grid-cust-layout">
+            <section class="panel-card">
+              <div class="panel-header">
+                <h2>Stock Adjustment (Damaged / Expired)</h2>
+              </div>
+              <form id="adjustment-form" class="stack-form">
+                <div class="field-group">
+                  <label for="adj-date">Date *</label>
+                  <input id="adj-date" type="date" required>
+                </div>
+                <div class="field-group">
+                  <label for="adj-type">Adjustment Type *</label>
+                  <select id="adj-type" required>
+                    <option value="damaged">Damaged Packets (-)</option>
+                    <option value="expired">Expired Packets (-)</option>
+                    <option value="correction_sub">Stock Audit Short (-)</option>
+                    <option value="correction_add">Stock Audit Found (+)</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="adj-packets">Number of 100g Packets *</label>
+                  <input id="adj-packets" type="number" step="1" min="1" required placeholder="e.g. 5">
+                </div>
+                <div class="field-group">
+                  <label for="adj-reason">Reason / Notes</label>
+                  <input id="adj-reason" type="text" maxlength="300" placeholder="e.g. Torn pouch during transit">
+                </div>
+                <button type="submit" class="btn btn-primary">Record Adjustment</button>
+              </form>
+            </section>
+
+            <section class="panel-card">
+              <div class="panel-header">
+                <h2>Inventory Transaction History</h2>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Transaction Type</th>
+                      <th>Customer / Batch</th>
+                      <th class="num">Packets (+/-)</th>
+                      <th class="num">KG (+/-)</th>
+                      <th class="num">Balance Pkts</th>
+                      <th class="num">Balance KG</th>
+                      <th>Notes</th>
+                    </tr>
+                  </thead>
+                  <tbody id="inventory-ledger-tbody"></tbody>
+                </table>
+              </div>
+              <div id="inventory-ledger-empty" class="empty-state hidden">No inventory transactions yet.</div>
+            </section>
+          </div>
+        </section>
+
+        <!-- 6. ADD PRODUCTION -->
+        <section id="sec-add-production" class="view-section hidden">
+          <section class="panel-card form-container">
+            <div class="panel-header">
+              <h2>Add Production Batch (1 KG = 10 Packets of 100g)</h2>
+              <div class="stock-pill-inline">Current Stock: <strong id="prod-form-stock">0 KG / 0 Pkts</strong></div>
+            </div>
+            <form id="production-form" class="grid-form">
+              <div class="field-group">
+                <label for="prod-date">Production Date *</label>
+                <input id="prod-date" type="date" required>
+              </div>
+              <div class="field-group">
+                <label for="prod-kg">Production Quantity (KG) *</label>
+                <input id="prod-kg" type="number" step="0.1" min="0.1" required placeholder="e.g. 30">
+              </div>
+              <div class="field-group">
+                <label for="prod-packets">Number of 100g Packets Produced — Auto</label>
+                <input id="prod-packets" type="number" step="1" min="1" required placeholder="e.g. 300">
+              </div>
+              <div class="field-group">
+                <label for="prod-notes">Production Notes (Optional)</label>
+                <input id="prod-notes" type="text" maxlength="300" placeholder="Morning batch / fresh spice lot">
+              </div>
+
+              <div class="quick-chips span-2">
+                <button type="button" class="chip-btn" data-prod-kg="10">10 KG (100 Pkts)</button>
+                <button type="button" class="chip-btn" data-prod-kg="20">20 KG (200 Pkts)</button>
+                <button type="button" class="chip-btn" data-prod-kg="30">30 KG (300 Pkts)</button>
+                <button type="button" class="chip-btn" data-prod-kg="40">40 KG (400 Pkts)</button>
+                <button type="button" class="chip-btn" data-prod-kg="50">50 KG (500 Pkts)</button>
+              </div>
+
+              <div class="stock-preview-box span-2" id="prod-preview-box">
+                After adding: <strong id="prod-preview-text">--</strong>
+              </div>
+
+              <div class="form-actions span-2">
+                <button type="submit" class="btn btn-primary">Add Production to Stock</button>
+              </div>
+            </form>
+          </section>
+        </section>
+
+        <!-- 7. PRODUCTION HISTORY -->
+        <section id="sec-production-history" class="view-section hidden">
+          <section class="panel-card">
+            <div class="panel-header">
+              <h2>Production History</h2>
+              <button type="button" class="btn btn-primary btn-sm" data-goto="add-production">+ Add Production</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Production Date</th>
+                    <th class="num">Quantity (KG)</th>
+                    <th class="num">100g Packets Produced</th>
+                    <th>Notes</th>
+                    <th class="no-print">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="prod-history-tbody"></tbody>
+              </table>
+            </div>
+            <div id="prod-history-empty" class="empty-state hidden">No production batches recorded yet.</div>
+          </section>
+        </section>
+
+        <!-- 8. MONTHLY REPORTS -->
+        <section id="sec-monthly-reports" class="view-section hidden">
+          <section class="panel-card">
+            <div class="panel-header">
+              <h2>Monthly Reports & Custom Filters</h2>
+              <div class="export-actions no-print">
+                <button type="button" id="mr-export-xlsx" class="btn btn-excel btn-sm">📊 Export Excel</button>
+                <button type="button" id="mr-export-pdf" class="btn btn-pdf btn-sm">📄 Export PDF</button>
+                <button type="button" id="mr-print-btn" class="btn btn-outline btn-sm">🖨 Print</button>
+              </div>
+            </div>
+
+            <div class="filters-grid-6 no-print">
+              <div class="filter-item">
+                <label for="mr-month">Month</label>
+                <select id="mr-month">
+                  <option value="all">All Months</option>
+                  <option value="01">January</option>
+                  <option value="02">February</option>
+                  <option value="03">March</option>
+                  <option value="04">April</option>
+                  <option value="05">May</option>
+                  <option value="06">June</option>
+                  <option value="07">July</option>
+                  <option value="08">August</option>
+                  <option value="09">September</option>
+                  <option value="10">October</option>
+                  <option value="11">November</option>
+                  <option value="12">December</option>
+                </select>
+              </div>
+              <div class="filter-item">
+                <label for="mr-year">Year</label>
+                <select id="mr-year"></select>
+              </div>
+              <div class="filter-item">
+                <label for="mr-customer">Customer</label>
+                <select id="mr-customer"><option value="all">All Customers</option></select>
+              </div>
+              <div class="filter-item">
+                <label for="mr-method">Method</label>
+                <select id="mr-method">
+                  <option value="all">All</option>
+                  <option value="cash">Cash</option>
+                  <option value="online">Online</option>
+                </select>
+              </div>
+              <div class="filter-item">
+                <label for="mr-status">Status</label>
+                <select id="mr-status">
+                  <option value="all">All</option>
+                  <option value="paid">Paid</option>
+                  <option value="partial">Partially Paid</option>
+                  <option value="unpaid">Unpaid</option>
+                </select>
+              </div>
+              <div class="filter-item">
+                <label for="mr-from">From Date</label>
+                <input id="mr-from" type="date">
+              </div>
+              <div class="filter-item">
+                <label for="mr-to">To Date</label>
+                <input id="mr-to" type="date">
+              </div>
+              <div class="filter-item" style="justify-content:flex-end;">
+                <button type="button" id="mr-clear-dates" class="btn btn-outline btn-sm">Clear Dates</button>
+              </div>
+            </div>
+
+            <div class="report-summary-grid">
+              <div class="rsum-card"><span>Total Production (KG / Pkts)</span><strong id="mr-sum-prod">0 KG / 0</strong></div>
+              <div class="rsum-card"><span>Total Sold (KG / Pkts)</span><strong id="mr-sum-sold">0 KG / 0</strong></div>
+              <div class="rsum-card"><span>Total Sales Amount</span><strong id="mr-sum-total">₹0</strong></div>
+              <div class="rsum-card"><span>Cash Payments</span><strong id="mr-sum-cash">₹0</strong></div>
+              <div class="rsum-card"><span>Online Payments</span><strong id="mr-sum-online">₹0</strong></div>
+              <div class="rsum-card"><span>Total Received</span><strong class="text-green" id="mr-sum-rec">₹0</strong></div>
+              <div class="rsum-card"><span>Total Outstanding</span><strong class="text-red" id="mr-sum-out">₹0</strong></div>
+              <div class="rsum-card rsum-gold"><span>Closing Stock (KG / Pkts)</span><strong id="mr-sum-close">0 KG / 0</strong></div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Customer</th>
+                    <th class="num">Packets</th>
+                    <th class="num">KG</th>
+                    <th class="num">Total (₹)</th>
+                    <th>Method</th>
+                    <th class="num">Received (₹)</th>
+                    <th class="num">Balance (₹)</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="mr-tbody"></tbody>
+              </table>
+            </div>
+            <div id="mr-empty" class="empty-state hidden">No transactions in this period.</div>
+          </section>
+        </section>
+
+        <!-- 9. CUSTOMER REPORTS -->
+        <section id="sec-customer-reports" class="view-section hidden">
+          <section class="panel-card">
+            <div class="panel-header">
+              <h2>Customer-Wise Purchase & Payment Report</h2>
+              <div class="export-actions no-print">
+                <button type="button" id="cr-export-xlsx" class="btn btn-excel btn-sm">📊 Export Excel</button>
+                <button type="button" id="cr-export-pdf" class="btn btn-pdf btn-sm">📄 Export PDF</button>
+              </div>
+            </div>
+
+            <div class="filters-grid no-print">
+              <div class="filter-item">
+                <label for="cr-customer">Select Customer *</label>
+                <select id="cr-customer"><option value="all">All Customers</option></select>
+              </div>
+              <div class="filter-item">
+                <label for="cr-month">Month</label>
+                <select id="cr-month">
+                  <option value="all">All Months</option>
+                  <option value="01">January</option>
+                  <option value="02">February</option>
+                  <option value="03">March</option>
+                  <option value="04">April</option>
+                  <option value="05">May</option>
+                  <option value="06">June</option>
+                  <option value="07">July</option>
+                  <option value="08">August</option>
+                  <option value="09">September</option>
+                  <option value="10">October</option>
+                  <option value="11">November</option>
+                  <option value="12">December</option>
+                </select>
+              </div>
+              <div class="filter-item">
+                <label for="cr-year">Year</label>
+                <select id="cr-year"></select>
+              </div>
+            </div>
+
+            <div class="report-summary-grid">
+              <div class="rsum-card"><span>Customer</span><strong id="cr-sum-name">All Customers</strong></div>
+              <div class="rsum-card"><span>Packets / KG Purchased</span><strong id="cr-sum-qty">0 Pkts / 0 KG</strong></div>
+              <div class="rsum-card"><span>Total Amount</span><strong id="cr-sum-total">₹0</strong></div>
+              <div class="rsum-card"><span>Amount Paid</span><strong class="text-green" id="cr-sum-paid">₹0</strong></div>
+              <div class="rsum-card"><span>Outstanding Balance</span><strong class="text-red" id="cr-sum-bal">₹0</strong></div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Purchase Date</th>
+                    <th>Customer</th>
+                    <th class="num">Packets</th>
+                    <th class="num">KG</th>
+                    <th class="num">Total (₹)</th>
+                    <th>Method</th>
+                    <th class="num">Paid (₹)</th>
+                    <th class="num">Balance (₹)</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="cr-tbody"></tbody>
+              </table>
+            </div>
+            <div id="cr-empty" class="empty-state hidden">No purchases found for this selection.</div>
+          </section>
+        </section>
+
+        <!-- 10. PDF / EXCEL EXPORT HUB -->
+        <section id="sec-exports" class="view-section hidden">
+          <section class="panel-card">
+            <div class="panel-header">
+              <h2>PDF & Excel (.xlsx) Report Export Center</h2>
+            </div>
+            <div class="filters-grid no-print">
+              <div class="filter-item">
+                <label for="exp-date">Daily Report Date</label>
+                <input id="exp-date" type="date">
+              </div>
+              <div class="filter-item">
+                <label for="exp-month">Month (Monthly / Customer)</label>
+                <select id="exp-month">
+                  <option value="all">All Months</option>
+                  <option value="01">January</option>
+                  <option value="02">February</option>
+                  <option value="03">March</option>
+                  <option value="04">April</option>
+                  <option value="05">May</option>
+                  <option value="06">June</option>
+                  <option value="07">July</option>
+                  <option value="08">August</option>
+                  <option value="09">September</option>
+                  <option value="10">October</option>
+                  <option value="11">November</option>
+                  <option value="12">December</option>
+                </select>
+              </div>
+              <div class="filter-item">
+                <label for="exp-year">Year</label>
+                <select id="exp-year"></select>
+              </div>
+              <div class="filter-item">
+                <label for="exp-customer">Customer (Customer Report)</label>
+                <select id="exp-customer"><option value="all">All Customers</option></select>
+              </div>
+            </div>
+
+            <div class="export-cards-grid">
+              <article class="export-card">
+                <h3>1. Complete Business Report</h3>
+                <p>Summary, All Sales, Production History, Customers, and Inventory Ledger.</p>
+                <div class="export-actions">
+                  <button type="button" class="btn btn-excel btn-sm" data-export-type="complete" data-export-fmt="xlsx">Excel (.xlsx)</button>
+                  <button type="button" class="btn btn-pdf btn-sm" data-export-type="complete" data-export-fmt="pdf">PDF (.pdf)</button>
+                </div>
+              </article>
+              <article class="export-card">
+                <h3>2. Daily Sales Report</h3>
+                <p>All customer sales for the selected date above.</p>
+                <div class="export-actions">
+                  <button type="button" class="btn btn-excel btn-sm" data-export-type="daily" data-export-fmt="xlsx">Excel (.xlsx)</button>
+                  <button type="button" class="btn btn-pdf btn-sm" data-export-type="daily" data-export-fmt="pdf">PDF (.pdf)</button>
+                </div>
+              </article>
+              <article class="export-card">
+                <h3>3. Monthly Sales Report</h3>
+                <p>Month & Year sales register with Production and Closing Stock summary.</p>
+                <div class="export-actions">
+                  <button type="button" class="btn btn-excel btn-sm" data-export-type="monthly" data-export-fmt="xlsx">Excel (.xlsx)</button>
+                  <button type="button" class="btn btn-pdf btn-sm" data-export-type="monthly" data-export-fmt="pdf">PDF (.pdf)</button>
+                </div>
+              </article>
+              <article class="export-card">
+                <h3>4. Customer-Wise Report</h3>
+                <p>Selected customer's complete purchase and payment history.</p>
+                <div class="export-actions">
+                  <button type="button" class="btn btn-excel btn-sm" data-export-type="customer" data-export-fmt="xlsx">Excel (.xlsx)</button>
+                  <button type="button" class="btn btn-pdf btn-sm" data-export-type="customer" data-export-fmt="pdf">PDF (.pdf)</button>
+                </div>
+              </article>
+              <article class="export-card">
+                <h3>5. Production Report</h3>
+                <p>Manufacturing batches in KG and 100g Packets.</p>
+                <div class="export-actions">
+                  <button type="button" class="btn btn-excel btn-sm" data-export-type="production" data-export-fmt="xlsx">Excel (.xlsx)</button>
+                  <button type="button" class="btn btn-pdf btn-sm" data-export-type="production" data-export-fmt="pdf">PDF (.pdf)</button>
+                </div>
+              </article>
+              <article class="export-card">
+                <h3>6. Inventory Report</h3>
+                <p>Current stock, adjustments, and full movement ledger.</p>
+                <div class="export-actions">
+                  <button type="button" class="btn btn-excel btn-sm" data-export-type="inventory" data-export-fmt="xlsx">Excel (.xlsx)</button>
+                  <button type="button" class="btn btn-pdf btn-sm" data-export-type="inventory" data-export-fmt="pdf">PDF (.pdf)</button>
+                </div>
+              </article>
+              <article class="export-card">
+                <h3>7. Paid and Unpaid Report</h3>
+                <p>Outstanding unpaid/partial dues alongside settled orders.</p>
+                <div class="export-actions">
+                  <button type="button" class="btn btn-excel btn-sm" data-export-type="paid_unpaid" data-export-fmt="xlsx">Excel (.xlsx)</button>
+                  <button type="button" class="btn btn-pdf btn-sm" data-export-type="paid_unpaid" data-export-fmt="pdf">PDF (.pdf)</button>
+                </div>
+              </article>
+            </div>
+          </section>
+        </section>
+
+        <!-- 11. SETTINGS -->
+        <section id="sec-settings" class="view-section hidden">
+          <div class="grid-2">
+            <section class="panel-card">
+              <div class="panel-header"><h2>Business Defaults & Backup</h2></div>
+              <form id="settings-defaults-form" class="stack-form">
+                <div class="field-group">
+                  <label for="set-default-rate">Default Selling Price Per 100g Packet (₹)</label>
+                  <input id="set-default-rate" type="number" step="0.01" min="0" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm">Save Default Rate</button>
+              </form>
+
+              <hr class="divider">
+
+              <h3>Permanent Data Store &amp; Backup</h3>
+              <p class="helper-copy">All records, filters, and form entries are automatically stored encrypted in IndexedDB, localStorage, and your linked project <code>data/</code> folder without any database.</p>
+              <div id="datastore-status-box" class="datastore-status-box">
+                <div><strong>Records Stored:</strong> <span id="ds-record-counts">0 Sales • 0 Batches • 0 Customers</span></div>
+                <div><strong>Storage Protection:</strong> <span id="ds-persist-mode">Checking...</span></div>
+                <div><strong>Last Auto-Saved:</strong> <span id="ds-last-saved">Not saved yet</span></div>
+                <div><strong>Project data/ Folder:</strong> <span id="ds-linked-dir">Not linked yet</span></div>
+                <div><strong>Single Backup File:</strong> <span id="ds-linked-file">Not linked</span></div>
+              </div>
+              <div class="export-actions">
+                <button type="button" id="set-link-folder-btn" class="btn btn-gold btn-sm">📁 Link Project data/ Folder</button>
+                <button type="button" id="set-link-file-btn" class="btn btn-outline btn-sm">📄 Link Single File</button>
+                <button type="button" id="set-backup-enc-btn" class="btn btn-primary btn-sm">🔒 Download Encrypted Backup</button>
+                <button type="button" id="set-backup-btn" class="btn btn-outline btn-sm">⬇ Download Plain JSON</button>
+                <label for="set-restore-input" class="btn btn-outline btn-sm" style="cursor:pointer;">⬆ Restore Backup</label>
+                <input id="set-restore-input" type="file" accept=".json,application/json" class="hidden">
+              </div>
+
+              <hr class="divider">
+
+              <h3>Private Access Lock (Active)</h3>
+              <p class="helper-copy">This website is kept private and always asks for your owner username and password at startup.</p>
+              <div class="export-actions">
+                <button type="button" id="settings-lock-now-btn" class="btn btn-outline btn-sm">🔒 Lock Website Now</button>
+              </div>
+            </section>
+
+            <section class="panel-card">
+              <div class="panel-header"><h2>Project <code>data/</code> Folder &amp; Privacy (No Database)</h2></div>
+              <p class="helper-copy">
+                All business data is managed cleanly inside the project's <code>data/</code> folder and displayed in sorted order across every table and report.
+              </p>
+              <div class="datastore-status-box">
+                <div><strong>Folder Status:</strong> <span id="folder-status-name">Not linked yet</span></div>
+                <div><strong>Security Mode:</strong> <span id="folder-security-mode">AES-256-GCM Encrypted</span></div>
+                <div><strong>Last Folder Save:</strong> <span id="folder-last-sync">Not saved to folder yet</span></div>
+                <div><strong>Sorted Contents:</strong> <span id="folder-sorted-info">Customers A–Z • Sales &amp; Production newest first</span></div>
+              </div>
+
+              <div class="field-group" style="margin-bottom:12px;">
+                <label for="folder-mode-select">Data Security Format in <code>data/</code> Folder</label>
+                <select id="folder-mode-select">
+                  <option value="encrypted">AES-256-GCM Encrypted with Login Password (Recommended &amp; Private)</option>
+                  <option value="plain">Plain Sorted JSON Files (business-data, sales, productions, customers, inventory)</option>
+                </select>
+              </div>
+
+              <div class="export-actions">
+                <button type="button" id="folder-link-btn" class="btn btn-primary btn-sm">📁 Select Project data/ Folder</button>
+                <button type="button" id="folder-sync-btn" class="btn btn-gold btn-sm">🔄 Sync data/ Folder Now</button>
+              </div>
+
+              <hr class="divider">
+
+              <h3>How Your Private Data Stays Safe</h3>
+              <p class="helper-copy">
+                • Always opens on the <strong>Private Owner Login</strong> window.<br>
+                • In <strong>Encrypted</strong> mode, <code>data/business-data.json</code> and browser storage are encrypted with your login password via Web Crypto AES-256-GCM.<br>
+                • Locking the website clears decrypted data and password from memory immediately.
+              </p>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Record Payment Modal -->
+  <div id="payment-modal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Record Payment Received</h3>
+        <button type="button" class="btn-icon-ghost" data-close-modal="payment-modal">✕</button>
+      </div>
+      <form id="payment-modal-form" class="stack-form">
+        <input type="hidden" id="pay-sale-id">
+        <p class="helper-copy" id="pay-sale-info"></p>
+        <div class="field-group">
+          <label for="pay-amount">Amount Received Now (₹) *</label>
+          <input id="pay-amount" type="number" step="0.01" min="0.01" required>
+        </div>
+        <div class="field-group">
+          <label for="pay-method">Payment Method</label>
+          <select id="pay-method">
+            <option value="cash">Cash</option>
+            <option value="online">Online</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Update Payment</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/exporters.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

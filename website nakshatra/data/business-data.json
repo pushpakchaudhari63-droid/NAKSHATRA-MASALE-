@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "revision": 0,
+  "lastSavedAt": "",
+  "settings": {
+    "defaultRatePerPacket": 50,
+    "ownerLockEnabled": false,
+    "ownerPinHash": ""
+  },
+  "nextIds": {
+    "customer": 1,
+    "production": 1,
+    "sale": 1,
+    "adjustment": 1
+  },
+  "products": [
+    {
+      "id": 1,
+      "name_en": "Ready to Cook Gravy",
+      "name_mr": "तयार ओला मसाला",
+      "packet_size_grams": 100,
+      "is_active": true
+    }
+  ],
+  "customers": [],
+  "productions": [],
+  "sales": [],
+  "adjustments": []
+}
